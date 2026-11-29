@@ -25,23 +25,14 @@ export default defineConfig({
       },
     }),
   ],
-  // AQUI ESTÁ LA MAGIA: Nivel raíz de Astro
+  // `host: true` permite exponer el servidor de desarrollo en el contenedor.
+  // `allowedHosts` nunca debe ser `true`: desactiva la protección contra
+  // DNS rebinding. Añade aquí el dominio de cualquier túnel/preview que uses.
   server: {
     host: true,
-    allowedHosts: true,
+    allowedHosts: ["localhost", "127.0.0.1", "codextreme.es", "www.codextreme.es"],
   },
-  preview: {
-    host: true,
-    allowedHosts: true,
-  },
-  // Lo dejamos en Vite también como doble seguro
   vite: {
     plugins: [tailwindcss()],
-    preview: {
-      allowedHosts: true,
-    },
-    server: {
-      allowedHosts: true,
-    },
   },
 });

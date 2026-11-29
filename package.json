@@ -6,7 +6,7 @@
   "license": "MIT",
   "packageManager": "pnpm@12.3.4",
   "engines": {
-    "node": ">=22.12.0",
+    "node": ">=22.23.4",
     "pnpm": ">=8.0.0"
   },
   "scripts": {
@@ -16,20 +16,20 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.5",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.6",
     "@heroicons/react": "^2.2.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "astro": "^7.3.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.13",
     "prismjs": "1.30.0",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.0",
-    "tailwindcss": "^4.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "7.3.7"
+    "vite": "^8.4.0"
   }
 }

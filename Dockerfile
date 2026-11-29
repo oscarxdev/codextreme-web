@@ -2,10 +2,10 @@
 FROM node:22-slim AS builder
 WORKDIR /app
 
-# pnpm 11 vía corepack (corepack@0.35.0 evita el bug de dynamic import)
+# pnpm 12 vía corepack (corepack@0.35.0 evita el bug de dynamic import)
 RUN npm install -g corepack@0.35.0 \
     && corepack enable \
-    && corepack prepare pnpm@11.1.1 --activate
+    && corepack prepare pnpm@12.3.4 --activate
 
 # Copia primero los manifiestos para aprovechar la caché de capas
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -26,30 +26,9 @@ RUN pnpm run build
 FROM nginx:alpine AS runtime
 
 # nginx escuchando en 4321 (coincide con ports_exposes y los labels de traefik)
-# + SPA fallback para que las rutas client-side resuelvan a index.html
-RUN printf 'server {\n\
-    listen 4321;\n\
-    server_name _;\n\
-    root /usr/share/nginx/html;\n\
-    index index.html;\n\
-\n\
-    location / {\n\
-        try_files $uri $uri/ /index.html;\n\
-    }\n\
-\n\
-    # Cache inmutable para assets con hash\n\
-    location /_astro/ {\n\
-        add_header Cache-Control "public, max-age=31536000, immutable";\n\
-    }\n\
-    location /assets/ {\n\
-        add_header Cache-Control "public, max-age=31536000, immutable";\n\
-    }\n\
-\n\
-    # Cabeceras de seguridad básicas\n\
-    add_header X-Frame-Options "DENY" always;\n\
-    add_header X-Content-Type-Options "nosniff" always;\n\
-    add_header Referrer-Policy "strict-origin-when-cross-origin" always;\n\
-}\n' > /etc/nginx/conf.d/default.conf
+# + cabeceras de seguridad comunes en docker/security-headers.conf
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/security-headers.conf /etc/nginx/security-headers.conf
 
 # Solo copiamos el output estático del builder
 COPY --from=builder /app/dist /usr/share/nginx/html

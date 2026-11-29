@@ -7,13 +7,17 @@ overrides:
   # Resto de avisos de `pnpm audit`
   postcss: "^8.5.23"
   svgo: "^4.1.0"
-  smol-toml: "^1.7.1"
+  smol-toml: "^1.9.1"
+  source-map-js: "^1.2.2"
+  undici: "^8.12.2"
+  zod: "^4.6.7"
+  sharp: "^0.35.5"
   # Acotados por major: `>=` se saltaría a js-yaml 5.x / @babel/core 8.x
   js-yaml@^4.0.0: "^4.3.2"
   "@babel/core@^7.0.0": "^7.29.6"
   path-to-regexp: ">=8.4.2"
   esbuild: ">=0.28.0"
-  devalue: ">=5.8.1"
+  devalue: "^6.0.3"
   h3: ^1.15.10
   minimatch: ">=10.2.4"
   nanoid: "3.3.18"
