@@ -1,5 +1,5 @@
 # ─────────────── Build stage ───────────────
-FROM node:22-slim AS builder
+FROM node:26-slim AS builder
 WORKDIR /app
 
 # pnpm 12 vía corepack (corepack@0.35.0 evita el bug de dynamic import)
