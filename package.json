@@ -17,11 +17,11 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@heroicons/react": "^2.2.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "prismjs": "1.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
