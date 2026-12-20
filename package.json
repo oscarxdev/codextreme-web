@@ -16,12 +16,12 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
     "@heroicons/react": "^2.2.0",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.4.14",
+    "astro": "^7.5.2",
     "prismjs": "1.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
